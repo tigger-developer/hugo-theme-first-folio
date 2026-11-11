@@ -730,8 +730,10 @@ article .title {
 
 .article-header-tags .tags li {
   flex: 0 0 auto;
+  position: relative;
   min-inline-size: 0;
   max-inline-size: 100%;
+  text-indent: 0;
 }
 
 .article-header-tags:only-child {
@@ -739,7 +741,13 @@ article .title {
 }
 
 .article-header-tags .tags li::before {
-  content: none;
+  --article-tag-bg: color-mix(in srgb, var(--color-primary) 55%, black);
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-block: 0.75rem solid transparent;
+  border-inline-end: 0.4rem solid var(--article-tag-bg);
   margin: 0;
 }
 
@@ -763,15 +771,6 @@ article .title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.article-header-tags .tags a::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: -0.4rem;
-  border-block: 0.75rem solid transparent;
-  border-inline-end: 0.4rem solid var(--article-tag-bg);
 }
 
 .article-header-tags .tags a:hover,
