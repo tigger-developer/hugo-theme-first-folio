@@ -724,6 +724,11 @@ article .title {
   gap: 0.35rem;
 }
 
+.article-header-tags .tags li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .article-header-tags:only-child {
   grid-column: 1 / -1;
 }
@@ -749,6 +754,10 @@ article .title {
   border-radius: 0 0.75rem 0.75rem 0;
   background: var(--article-tag-bg);
   color: #fff;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .article-header-tags .tags a::before {
