@@ -65,9 +65,9 @@
     {{- $bgBlur := $.Site.Params.cardImage.blur | default ($.Site.Params.bgImage.blur | default "2px") -}}
 
     <article{{ if .Params.contentLang }} lang="{{ .Params.contentLang }}"{{ end }} class="masonry-item masonry-{{ $section }} {{ $imageClass }}">
-      {{- /* Background image layer - separate div for proper stacking */ -}}
+      {{- /* Full-panel article link; image-backed cards also use it as the background layer. */ -}}
+      <a class="masonry-panel-link{{ if $bgImageUrl }} masonry-bg{{ end }}" href="{{ .RelPermalink }}" aria-label="{{ i18n "readArticle" }}: {{ .Title }}"{{ if $bgImageUrl }} style="background-image: url('{{ $bgImageUrl }}'); opacity: {{ $bgOpacity }}; filter: blur({{ $bgBlur }}); background-position: {{ $bgPosition }};"{{ end }}></a>
       {{- if $bgImageUrl -}}
-      <div class="masonry-bg" style="background-image: url('{{ $bgImageUrl }}'); opacity: {{ $bgOpacity }}; filter: blur({{ $bgBlur }}); background-position: {{ $bgPosition }};"></div>
       <div class="masonry-blur-layer"></div>
       {{- end -}}
 
@@ -77,9 +77,7 @@
       {{- if $isGallery -}}
         {{- if $bgImageUrl -}}
         <div class="masonry-image">
-          <a href="{{ .RelPermalink }}">
-            <img src="{{ $bgImageUrl }}" alt="{{ .Title }}" loading="lazy">
-          </a>
+          <img src="{{ $bgImageUrl }}" alt="{{ .Title }}" loading="lazy">
         </div>
         {{- end -}}
         <div class="masonry-content masonry-overlay">

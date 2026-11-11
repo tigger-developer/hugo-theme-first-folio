@@ -2159,18 +2159,26 @@ main.list .content {
   border-radius: 0 0 8px 8px;
 }
 
-/* Background image layer - separate div for proper stacking */
-.masonry-bg {
+/* Full-panel article link; image-backed cards also use it as the background layer. */
+.masonry-panel-link {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 1;
+}
+
+.masonry-bg {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  z-index: 1;
-  pointer-events: none;
+  pointer-events: auto;
+}
+
+.masonry-panel-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
 }
 
 /* Hover effect */
@@ -2187,6 +2195,12 @@ main.list .content {
   display: flex;
   flex-direction: column;
   min-height: 12rem;
+  pointer-events: none;
+}
+
+.masonry-content a,
+.masonry-content button {
+  pointer-events: auto;
 }
 
 .masonry-content h3 {
@@ -2364,6 +2378,7 @@ main.list .content {
   overflow: hidden;
   width: 100%;
   border-radius: 8px;
+  pointer-events: none;
 }
 
 .masonry-item:has(.masonry-overlay) .masonry-image img {
@@ -2413,7 +2428,7 @@ main.list .content {
   flex-direction: column;
   gap: 0.5rem;
   align-items: flex-start;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 /* Gallery card title — same ::after wash pattern as regular cards and carousel */
@@ -2476,7 +2491,7 @@ main.list .content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  pointer-events: auto;
+  pointer-events: none;
   gap: 0.5rem;
   padding: 2rem 1rem 1rem;
   border-radius: 0 0 8px 8px;

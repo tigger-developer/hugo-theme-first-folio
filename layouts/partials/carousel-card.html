@@ -69,8 +69,8 @@
              class="carousel-card masonry-item masonry-{{ $section }} {{ $imageClass }}{{ if eq $i 0 }} carousel-active{{ end }}"
              data-carousel-index="{{ $i }}"
              style="--carousel-bg-opacity: {{ $carouselOpacity }}; --masonry-bg-opacity: {{ $masonryOpacity }};">
+      <a class="masonry-panel-link{{ if $bgImageUrl }} masonry-bg{{ end }}" href="{{ .RelPermalink }}" aria-label="{{ i18n "readArticle" }}: {{ .Title }}"{{ if $bgImageUrl }} style="background-image: url('{{ $bgImageUrl }}'); background-position: {{ $bgPosition }};"{{ end }}></a>
       {{- if $bgImageUrl -}}
-      <div class="masonry-bg" style="background-image: url('{{ $bgImageUrl }}'); background-position: {{ $bgPosition }};"></div>
       <div class="carousel-blur-layer"></div>
       {{- end -}}
 
