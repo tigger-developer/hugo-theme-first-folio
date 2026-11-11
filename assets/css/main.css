@@ -724,7 +724,12 @@ article .title {
   gap: 0.35rem;
 }
 
+.article-header-tags {
+  min-inline-size: 0;
+}
+
 .article-header-tags .tags li {
+  flex: 0 0 auto;
   min-inline-size: 0;
   max-inline-size: 100%;
 }

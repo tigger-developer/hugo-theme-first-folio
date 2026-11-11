@@ -327,7 +327,7 @@ linkTitle: "Short Label"
 | `tocTitle` | `"Contents"` | Custom heading for the table of contents. |
 | `tldr` | - | Summary box displayed at the top of the article. |
 | `contentLang` | - | Language code (e.g. `ga` for Irish). Applies language-specific font styling. |
-| `linkTitle` | `title` | Short label shown in auto-generated navigation contexts: sidebar, breadcrumb (both top-section and sub-section segments), and related-articles strips. The page's own `<h1>` and `<title>` tag continue to use `title`. Use this when a long SEO-oriented `title` would clutter a sidebar or breadcrumb. Hugo built-in (`.LinkTitle` falls back to `.Title` when unset, so pages without `linkTitle` are unaffected). |
+| `linkTitle` | `title` | Short label shown in auto-generated navigation contexts: sidebar, breadcrumb, related-articles strips, and the tag pills alongside article breadcrumbs. The page's own `<h1>` and `<title>` tag continue to use `title`, and footer tags retain their original text. A taxonomy term bundle can therefore abbreviate a long header tag without changing the term-page heading or footer tag. Hugo built-in (`.LinkTitle` falls back to `.Title` when unset, so pages without `linkTitle` are unaffected). |
 
 ---
 

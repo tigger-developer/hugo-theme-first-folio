@@ -23,7 +23,9 @@ run_test() {
     [[ "$sectioned_text" == "Journal" ]] || return 1
     [[ "$custom_text" == "Start" ]] || return 1
     grep -qFx 'accessibility' <<< "$header_tags" || return 1
-    grep -qFx 'intelligent-machines' <<< "$header_tags" || return 1
+    grep -qFx 'IM' <<< "$header_tags" || return 1
+    [[ "$(htmlq -f "$build/article/index.html" -a title '.article-header-tags a[href="/tags/intelligent-machines/"]')" == "Intelligent Machines" ]] || return 1
+    grep -qFx 'intelligent-machines' <<< "$(htmlq -f "$build/article/index.html" -t '.article-footer-tags a')" || return 1
     [[ "$(htmlq -f "$build/article/index.html" -a aria-label '.article-header-tags')" == "Article tags" ]] || return 1
     [[ -z "$(htmlq -f "$build/hidden-tags/index.html" '.tags-nav')" ]] || return 1
     [[ -n "$(htmlq -f "$build/article/index.html" '.article-footer-tags')" ]]

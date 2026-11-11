@@ -1,12 +1,16 @@
 {{/* ABOUTME: Render an article's linked tags in a reusable, accessible navigation region. */}}
 {{/* ABOUTME: Honour hideTags consistently in article headers and footers. */}}
 {{- $page := .Page -}}
-{{- $tags := $page.Params.tags | default slice -}}
-{{- if and (ne $page.Type "page") (not $page.Params.hideTags) (gt (len $tags) 0) -}}
+{{- $terms := $page.GetTerms "tags" -}}
+{{- $useLinkTitle := .UseLinkTitle | default false -}}
+{{- if and (ne $page.Type "page") (not $page.Params.hideTags) (gt (len $terms) 0) -}}
 <nav class="nav tags-nav{{ with .Class }} {{ . }}{{ end }}" aria-label="{{ i18n "articleTags" }}">
   <ul class="tags">
-    {{- range $tags }}
-    <li><a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a></li>
+    {{- range $terms }}
+    {{- $label := .Data.Term -}}
+    {{- $hasLinkTitle := and $useLinkTitle (isset .Params "linktitle") -}}
+    {{- if $hasLinkTitle }}{{ $label = .LinkTitle }}{{ end -}}
+    <li><a href="{{ .RelPermalink }}"{{ if and $hasLinkTitle (ne $label .Title) }} title="{{ .Title }}"{{ end }}>{{ $label }}</a></li>
     {{- end }}
   </ul>
 </nav>
