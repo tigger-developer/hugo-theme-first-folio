@@ -770,7 +770,8 @@ article .title {
 
 .article-header-tag-marker {
   flex: none;
-  opacity: 0.75;
+  color: var(--color-secondary);
+  font-weight: 800;
 }
 
 .article-header-tag-label {
