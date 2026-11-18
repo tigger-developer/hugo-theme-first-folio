@@ -758,13 +758,13 @@ article .title {
   isolation: isolate;
   align-items: center;
   gap: 0.25em;
-  block-size: 1.5rem;
+  block-size: 1.375rem;
   box-sizing: border-box;
   font-size: 0.8rem;
   line-height: 1;
   padding: 0 0.6rem 0 0.85rem;
   border: 0;
-  border-radius: 0 0.75rem 0.75rem 0;
+  border-radius: 0 0.6875rem 0.6875rem 0;
   color: inherit;
   max-inline-size: min(100%, 26ch);
 }
