@@ -754,18 +754,29 @@ article .title {
 
 .article-header-tags .tags a {
   display: inline-flex;
+  position: relative;
+  isolation: isolate;
   align-items: center;
   gap: 0.25em;
   block-size: 1.5rem;
   box-sizing: border-box;
   font-size: 0.8rem;
   line-height: 1;
-  padding: 0 0.55rem;
-  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  border-radius: 0.35rem;
+  padding: 0 0.6rem 0 0.85rem;
+  border: 0;
+  border-radius: 0 0.75rem 0.75rem 0;
   color: inherit;
-  background-color: color-mix(in srgb, currentColor 7%, transparent);
   max-inline-size: min(100%, 26ch);
+}
+
+.article-header-tags .tags a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  clip-path: polygon(0 50%, 0.45rem 0, 100% 0, 100% 100%, 0.45rem 100%);
+  background-color: color-mix(in srgb, currentColor 13%, transparent);
 }
 
 .article-header-tag-marker {
@@ -781,9 +792,9 @@ article .title {
   white-space: nowrap;
 }
 
-.article-header-tags .tags a:hover,
-.article-header-tags .tags a:focus {
-  background-color: color-mix(in srgb, currentColor 14%, transparent);
+.article-header-tags .tags a:hover::before,
+.article-header-tags .tags a:focus-visible::before {
+  background-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 
 @media screen and (max-width: 30em) {
