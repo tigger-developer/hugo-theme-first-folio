@@ -753,6 +753,7 @@ article .title {
 }
 
 .article-header-tags .tags a {
+  --tag-fill: color-mix(in srgb, var(--color-secondary) 46%, black);
   display: inline-flex;
   position: relative;
   isolation: isolate;
@@ -765,7 +766,7 @@ article .title {
   padding: 0 0.6rem 0 0.85rem;
   border: 0;
   border-radius: 0 0.6875rem 0.6875rem 0;
-  color: inherit;
+  color: #fff;
   max-inline-size: min(100%, 26ch);
 }
 
@@ -776,12 +777,13 @@ article .title {
   z-index: -1;
   border-radius: inherit;
   clip-path: polygon(0 50%, 0.45rem 0, 100% 0, 100% 100%, 0.45rem 100%);
-  background-color: color-mix(in srgb, currentColor 13%, transparent);
+  background-color: var(--tag-fill);
 }
 
 .article-header-tag-marker {
   flex: none;
-  color: var(--color-secondary);
+  color: #ffec52;
+  font-size: 1.2em;
   font-weight: 800;
 }
 
@@ -792,9 +794,10 @@ article .title {
   white-space: nowrap;
 }
 
-.article-header-tags .tags a:hover::before,
-.article-header-tags .tags a:focus-visible::before {
-  background-color: color-mix(in srgb, currentColor 22%, transparent);
+.article-header-tags .tags a:hover,
+.article-header-tags .tags a:focus-visible {
+  --tag-fill: color-mix(in srgb, var(--color-secondary) 50%, black);
+  color: #fff;
 }
 
 @media screen and (max-width: 30em) {
