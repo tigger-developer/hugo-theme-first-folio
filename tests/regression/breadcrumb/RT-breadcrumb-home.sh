@@ -16,7 +16,7 @@ run_test() {
     top_level_href=$(htmlq -f "$build/article/index.html" -a href '.breadcrumb-section:first-child')
     sectioned_text=$(htmlq -f "$build/journal/sectioned/index.html" -t '.breadcrumb-section:first-child')
     custom_text=$(htmlq -f "$custom_build/article/index.html" -t '.breadcrumb-section:first-child')
-    header_tags=$(htmlq -f "$build/article/index.html" -t '.article-header-tags a')
+    header_tags=$(htmlq -f "$build/article/index.html" -t '.article-header-tag-label')
 
     [[ "$top_level_text" == "Home" ]] || return 1
     [[ "$top_level_href" == "/" ]] || return 1

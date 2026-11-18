@@ -10,7 +10,16 @@
     {{- $label := .Data.Term -}}
     {{- $hasLinkTitle := and $useLinkTitle (isset .Params "linktitle") -}}
     {{- if $hasLinkTitle }}{{ $label = .LinkTitle }}{{ end -}}
-    <li><a href="{{ .RelPermalink }}"{{ if and $hasLinkTitle (ne $label .Title) }} title="{{ .Title }}"{{ end }}>{{ $label }}</a></li>
+    <li>
+      {{- if $useLinkTitle -}}
+      <a href="{{ .RelPermalink }}" title="{{ cond $hasLinkTitle .Title $label }}">
+        <span class="article-header-tag-marker" aria-hidden="true">#</span>
+        <span class="article-header-tag-label">{{ $label }}</span>
+      </a>
+      {{- else -}}
+      <a href="{{ .RelPermalink }}">{{ $label }}</a>
+      {{- end -}}
+    </li>
     {{- end }}
   </ul>
 </nav>

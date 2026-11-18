@@ -739,7 +739,6 @@ article .title {
 
 .article-header-tags .tags li {
   flex: 0 0 auto;
-  position: relative;
   min-inline-size: 0;
   max-inline-size: 100%;
   text-indent: 0;
@@ -750,33 +749,32 @@ article .title {
 }
 
 .article-header-tags .tags li::before {
-  --article-tag-bg: color-mix(in srgb, var(--color-primary) 55%, black);
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  border-block: 0.75rem solid transparent;
-  border-inline-end: 0.4rem solid var(--article-tag-bg);
-  margin: 0;
+  content: none;
 }
 
 .article-header-tags .tags a {
-  --article-tag-bg: color-mix(in srgb, var(--color-primary) 55%, black);
   display: inline-flex;
   align-items: center;
-  position: relative;
+  gap: 0.25em;
   block-size: 1.5rem;
   box-sizing: border-box;
   font-size: 0.8rem;
   line-height: 1;
-  margin-inline-start: 0.4rem;
-  padding: 0.15rem 0.55rem 0.15rem 0.4rem;
-  border: 0;
-  border-block-end: 0;
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: var(--article-tag-bg);
-  color: #fff;
-  max-inline-size: 100%;
+  padding: 0 0.55rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 0.35rem;
+  color: inherit;
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+  max-inline-size: min(100%, 26ch);
+}
+
+.article-header-tag-marker {
+  flex: none;
+  opacity: 0.75;
+}
+
+.article-header-tag-label {
+  min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -784,8 +782,7 @@ article .title {
 
 .article-header-tags .tags a:hover,
 .article-header-tags .tags a:focus {
-  color: #fff;
-  filter: brightness(1.2);
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 @media screen and (max-width: 30em) {
